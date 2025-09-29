@@ -895,6 +895,69 @@ body {
     }
 }
 
+/* 🌸 تحسين الأداء لمنع الاهتزاز على الهواتف */
+
+/* 1️⃣ عناصر متحركة نستخدم will-change */
+.hero-right, .about, .contact, .theme-selector {
+    will-change: transform, opacity;
+    backface-visibility: hidden; /* يقلل الاهتزاز */
+}
+
+/* 2️⃣ إزالة blur الثقيل على الأجهزة الصغيرة */
+@media (max-width: 768px) {
+    .theme-selector, .header, .contact {
+        backdrop-filter: none;
+        background: rgba(0,0,0,0.6); /* بديل شبه شفاف */
+    }
+    
+    /* تعطيل الرسوم المتحركة الثقيلة */
+    .hero-right::before,
+    .hero-right::after,
+    .logo::before,
+    .logo::after {
+        animation: none;
+    }
+
+    /* تبسيط الظلال */
+    .theme-selector, .wakie-button, .about-image-container:hover .about-image {
+        box-shadow: 0 0 10px rgba(255,105,180,0.3);
+    }
+    
+    /* تبسيط حجم الصور */
+    .about-image-container {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+/* 3️⃣ منع تمرير أفقي */
+body, html {
+    overflow-x: hidden;
+}
+
+/* 4️⃣ استخدام translate3d لتحريك العناصر */
+.hero-right.visible,
+.about.visible,
+.contact.visible {
+    transform: translate3d(0,0,0);
+}
+
+/* 5️⃣ تخفيف الظلال والـ box-shadow على الأجهزة الصغيرة جدًا */
+@media (max-width: 480px) {
+    .theme-selector, .wakie-button, .about-image-container:hover .about-image {
+        box-shadow: 0 0 5px rgba(255,105,180,0.3);
+    }
+    
+    .about-image-container {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* 6️⃣ تحسين الأداء عند استخدام transitions */
+*, *::before, *::after {
+    transform-style: preserve-3d;
+}
 
 
 </style>
